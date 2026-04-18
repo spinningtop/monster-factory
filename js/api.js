@@ -3,7 +3,7 @@ import { DEEPSEEK_API_KEY } from '../config.js';
 
 const API_URL = 'https://api.deepseek.com/chat/completions';
 
-async function callDeepSeek(messages, expectJson = true) {
+async function callDeepSeek(messages, expectJson = true, maxTokens = 1000) {
   const res = await fetch(API_URL, {
     method: 'POST',
     headers: {
@@ -15,13 +15,21 @@ async function callDeepSeek(messages, expectJson = true) {
       messages,
       response_format: expectJson ? { type: 'json_object' } : undefined,
       temperature: 1.0,
-      max_tokens: 1000
+      max_tokens: maxTokens
     })
   });
   if (!res.ok) throw new Error(`API error: ${res.status}`);
   const data = await res.json();
-  const content = data.choices[0].message.content;
-  return expectJson ? JSON.parse(content) : content;
+  const choice = data.choices?.[0];
+  if (!choice?.message?.content) {
+    throw new Error(`Empty API response. finish_reason: ${choice?.finish_reason}`);
+  }
+  const content = choice.message.content;
+  try {
+    return expectJson ? JSON.parse(content) : content;
+  } catch (e) {
+    throw new Error(`JSON parse failed. Raw: ${content.slice(0, 200)}`);
+  }
 }
 
 export async function generateMonster(description) {
@@ -79,5 +87,5 @@ export async function generateBattleNarration(monsterA, monsterB, battleResult) 
       content: `${monsterA.name}(${monsterA.emoji}) vs ${monsterB.name}(${monsterB.emoji})\n${roundSummary}\n胜者: ${battleResult.winner.name}`
     }
   ];
-  return callDeepSeek(messages, true);
+  return callDeepSeek(messages, true, 1500);
 }
