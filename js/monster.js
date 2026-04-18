@@ -29,8 +29,10 @@ export function validateMonster(data) {
     data &&
     typeof data.name === 'string' &&
     typeof data.emoji === 'string' &&
+    typeof data.catchphrase === 'string' &&
+    typeof data.weakness === 'string' &&
     data.stats &&
-    typeof data.stats.atk === 'number' &&
+    ['atk', 'def', 'spd', 'weird', 'lucky'].every(k => typeof data.stats[k] === 'number') &&
     data.skills?.length === 3
   );
 }
