@@ -96,7 +96,6 @@ button:disabled { background: #333; color: #666; cursor: not-allowed; }
   padding: 10px 12px; font-size: 13px; line-height: 1.7;
   border-top: 1px solid #1a1a1a;
 }
-.panel-narration .action { color: #fbbf24; font-weight: bold; }
 .panel-narration .quote { color: #c084fc; font-style: italic; }
 .panel-narration .commentary { color: #94a3b8; font-style: italic; font-size: 12px; margin-top: 6px; }
 
