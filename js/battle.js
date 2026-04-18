@@ -50,8 +50,8 @@ export function runBattle(monsterA, monsterB) {
       damageA: Math.round(dmgA),
       damageB: Math.round(dmgB),
       critA, critB, weirdA, weirdB, evadeA, evadeB,
-      skillA: monsterA.skills[skillIdxA],
-      skillB: monsterB.skills[skillIdxB],
+      skillA: monsterA.skills[skillIdxA % monsterA.skills.length],
+      skillB: monsterB.skills[skillIdxB % monsterB.skills.length],
     });
   }
 
