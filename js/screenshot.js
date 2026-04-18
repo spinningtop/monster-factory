@@ -2,7 +2,7 @@
 
 export async function screenshotReport() {
   const el = document.getElementById('comic-container');
-  if (!el) return;
+  if (!el) { alert('截图失败：找不到战报容器'); return; }
   try {
     const canvas = await html2canvas(el, {
       backgroundColor: '#0d0d0d',
