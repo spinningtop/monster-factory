@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>怪兽工厂</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- View 1: Create -->
+  <div id="view-create" class="view active">
+    <h1>🏭 怪兽工厂</h1>
+    <p class="subtitle">用一句话描述你的怪兽，AI 帮你赋予力量</p>
+    <textarea id="monster-desc" placeholder="例：一只沉迷追剧、怕辣但爱吃火锅的僵尸龙" rows="3"></textarea>
+    <button id="btn-generate">✨ 召唤怪兽</button>
+    <div id="monster-card" class="hidden"></div>
+    <button id="btn-share" class="hidden">🔗 生成挑战链接</button>
+    <div id="share-result" class="hidden"></div>
+  </div>
+
+  <!-- View 2: Challenge -->
+  <div id="view-challenge" class="view hidden">
+    <h2>⚔️ 有人向你发起挑战！</h2>
+    <div id="opponent-card"></div>
+    <p>描述你的怪兽来应战：</p>
+    <textarea id="challenger-desc" placeholder="你的怪兽描述..." rows="3"></textarea>
+    <button id="btn-battle">⚔️ 开始对战</button>
+    <div id="battle-loading" class="hidden">AI 正在生成战斗剧情...</div>
+  </div>
+
+  <!-- View 3: Battle report -->
+  <div id="view-report" class="view hidden">
+    <div id="comic-container"></div>
+    <div class="report-actions">
+      <button id="btn-screenshot">📸 截图保存</button>
+      <button id="btn-create-own">🏭 创建我的怪兽</button>
+    </div>
+  </div>
+
+  <script type="module" src="js/ui.js"></script>
+</body>
+</html>

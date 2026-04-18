@@ -1,0 +1,106 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #0d0d0d;
+  color: #e2e8f0;
+  font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  min-height: 100vh;
+  padding: 20px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+h1 { font-size: 2rem; text-align: center; margin-bottom: 8px; }
+h2 { font-size: 1.4rem; margin-bottom: 16px; }
+.subtitle { color: #86868b; text-align: center; margin-bottom: 24px; font-size: 14px; }
+
+.view { display: flex; flex-direction: column; gap: 12px; }
+.view.hidden { display: none !important; }
+.view.active { display: flex; }
+
+textarea {
+  width: 100%; padding: 12px; border-radius: 8px;
+  background: #1a1a1a; border: 1px solid #333; color: #e2e8f0;
+  font-size: 15px; resize: vertical; font-family: inherit;
+}
+textarea:focus { outline: none; border-color: #7c3aed; }
+
+button {
+  padding: 12px 20px; border-radius: 8px; border: none;
+  background: #7c3aed; color: white; font-size: 15px;
+  cursor: pointer; font-family: inherit; transition: background 0.2s;
+}
+button:hover { background: #6d28d9; }
+button:disabled { background: #333; color: #666; cursor: not-allowed; }
+
+.hidden { display: none !important; }
+
+/* Monster card */
+.monster-card {
+  background: #1a1a2e; border: 1px solid #7c3aed;
+  border-radius: 12px; padding: 16px;
+}
+.monster-card .name { font-size: 1.3rem; font-weight: bold; margin-bottom: 4px; }
+.monster-card .catchphrase { color: #c084fc; font-style: italic; margin-bottom: 12px; font-size: 14px; }
+.stats-grid {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 12px;
+}
+.stat { text-align: center; background: #2d2d2f; border-radius: 6px; padding: 6px 4px; }
+.stat .val { font-size: 1.2rem; font-weight: bold; color: #c084fc; }
+.stat .lbl { font-size: 10px; color: #86868b; }
+.skills { display: flex; flex-direction: column; gap: 6px; }
+.skill { background: #2a1a3a; border-radius: 6px; padding: 8px 10px; font-size: 13px; }
+.skill .skill-name { color: #fbbf24; font-weight: bold; }
+.weakness { font-size: 12px; color: #f87171; margin-top: 8px; }
+
+/* Share result */
+.share-box {
+  background: #1a1a1a; border: 1px solid #333; border-radius: 8px;
+  padding: 12px; word-break: break-all; font-size: 12px; color: #86868b;
+}
+.share-box a { color: #7c3aed; }
+
+/* Comic panels */
+.comic-winner-banner {
+  text-align: center; padding: 16px;
+  background: linear-gradient(135deg, #1a0a2e, #2a1a0a);
+  border-radius: 12px; margin-bottom: 12px;
+  border: 2px solid #fbbf24;
+}
+.comic-winner-banner .winner-label { color: #fbbf24; font-size: 12px; letter-spacing: 2px; }
+.comic-winner-banner .winner-name { font-size: 1.8rem; font-weight: bold; margin: 4px 0; }
+.comic-winner-banner .loser-epitaph { color: #86868b; font-size: 13px; font-style: italic; }
+
+.comic-panel {
+  background: #0d0d0d; border: 1px solid #333;
+  border-radius: 8px; overflow: hidden; margin-bottom: 8px;
+}
+.panel-header {
+  background: #1a1a1a; padding: 6px 12px;
+  font-size: 11px; color: #86868b; border-bottom: 1px solid #333;
+}
+.panel-combatants {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 12px;
+}
+.combatant { text-align: center; }
+.combatant .emoji { font-size: 2.5rem; }
+.combatant .cname { font-size: 11px; margin: 4px 0; }
+.hp-bar-wrap { background: #333; border-radius: 3px; height: 6px; width: 80px; margin: 0 auto; }
+.hp-bar { height: 100%; border-radius: 3px; transition: width 0.3s; }
+.hp-bar.red { background: #ef4444; }
+.hp-bar.green { background: #22c55e; }
+.hp-val { font-size: 10px; color: #666; margin-top: 2px; }
+.vs-label { font-size: 1.4rem; font-weight: 900; color: #fbbf24; }
+.panel-narration {
+  padding: 10px 12px; font-size: 13px; line-height: 1.7;
+  border-top: 1px solid #1a1a1a;
+}
+.panel-narration .action { color: #fbbf24; font-weight: bold; }
+.panel-narration .quote { color: #c084fc; font-style: italic; }
+.panel-narration .commentary { color: #94a3b8; font-style: italic; font-size: 12px; margin-top: 6px; }
+
+.report-actions { display: flex; gap: 12px; margin-top: 16px; }
+.report-actions button { flex: 1; }
+#btn-create-own { background: #1e3a5f; }
+#btn-create-own:hover { background: #1e40af; }
