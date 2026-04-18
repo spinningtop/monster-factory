@@ -47,12 +47,20 @@ btnShare.addEventListener('click', () => {
   if (!myMonster) return;
   const encoded = encodeMonster(myMonster);
   const url = `${location.origin}${location.pathname}?challenger=${encoded}`;
-  shareResultEl.innerHTML = `
-    <div class="share-box">
-      <strong>你的挑战链接：</strong><br>
-      <a href="${url}" target="_blank">${url}</a><br><br>
-      <button onclick="navigator.clipboard.writeText('${url}').then(() => alert('已复制！'))">📋 复制链接</button>
-    </div>`;
+
+  const shareBox = document.createElement('div');
+  shareBox.className = 'share-box';
+  shareBox.innerHTML = `<strong>你的挑战链接：</strong><br><a href="${encodeURI(url)}" target="_blank">${url}</a><br><br>`;
+
+  const copyBtn = document.createElement('button');
+  copyBtn.textContent = '📋 复制链接';
+  copyBtn.addEventListener('click', () =>
+    navigator.clipboard.writeText(url).then(() => alert('已复制！'))
+  );
+  shareBox.appendChild(copyBtn);
+
+  shareResultEl.innerHTML = '';
+  shareResultEl.appendChild(shareBox);
   shareResultEl.classList.remove('hidden');
 });
 
@@ -63,8 +71,9 @@ const battleLoadingEl = document.getElementById('battle-loading');
 const opponentCardEl = document.getElementById('opponent-card');
 
 function initChallengeView() {
-  opponentMonster = getChallengerFromUrl();
-  if (!opponentMonster) return;
+  const candidate = getChallengerFromUrl();
+  if (!candidate || !validateMonster(candidate)) return;
+  opponentMonster = candidate;
   showView('view-challenge');
   opponentCardEl.innerHTML = renderMonsterCard(opponentMonster);
 }
