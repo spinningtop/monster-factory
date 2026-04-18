@@ -24,3 +24,16 @@ test('hashStr returns same number for same string', () => {
 test('hashStr returns different numbers for different strings', () => {
   assert.notEqual(hashStr('abc'), hashStr('xyz'));
 });
+
+test('seededRand float path returns value in [0, 1)', () => {
+  for (let i = 0; i < 100; i++) {
+    const v = seededRand(i * 999, i);
+    assert.ok(v >= 0 && v < 1, `float out of [0,1): ${v}`);
+  }
+});
+
+test('hashStr handles non-ASCII (Chinese) characters', () => {
+  const h = hashStr('僵尸龙');
+  assert.ok(Number.isInteger(h) && h >= 0, `expected uint32, got ${h}`);
+  assert.notEqual(hashStr('僵尸龙'), hashStr('打工人'));
+});
