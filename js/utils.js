@@ -4,7 +4,7 @@ export function seededRand(seed, index, min = 0, max = 1) {
   s ^= s >>> 16; s = Math.imul(s, 0x45d9f3b) >>> 0;
   s ^= s >>> 16; s = Math.imul(s, 0x45d9f3b) >>> 0;
   s ^= s >>> 16; s = s >>> 0;
-  const normalized = s / 0xffffffff;
+  const normalized = s / 0x100000000;
   if (min === 0 && max === 1) return normalized;
   return Math.floor(normalized * (max - min + 1)) + min;
 }
